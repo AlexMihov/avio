@@ -1,10 +1,10 @@
 {
   "sourceId": "luxembourg",
   "sourceUrl": "https://drones.geoportail.lu/zones",
-  "publishedAt": "2026-11-30",
-  "fetchedAt": "2026-11-30T15:27:47.496Z",
+  "publishedAt": "2026-12-01",
+  "fetchedAt": "2026-12-01T22:38:39.870Z",
   "zoneCount": 43,
-  "checksum": "4dff31b532058c120dfb8a7ba51d3de06575064cfd99dcf6b31a083a41f4972b",
+  "checksum": "d135e90df5d60d5bc09bbbc74c0531d13f47fc2f565ede8d1174bdeb6e1d499d",
   "warnings": [
     "9 of 43 zones have already expired and will not be shown",
     "33 of 43 zones expire within 120 days, 32 of them on 2027-01-01; check whether the authority has republished"

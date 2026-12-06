@@ -1,10 +1,10 @@
 {
   "sourceId": "estonia",
   "sourceUrl": "https://utm.eans.ee/avm/utm/uas.geojson",
-  "publishedAt": "2026-12-05",
-  "fetchedAt": "2026-12-05T13:20:38.072Z",
-  "zoneCount": 214,
-  "checksum": "f5bd86d59000641f4717150d242978059df1807edd6f0391bdc25b64f82dde4b",
+  "publishedAt": "2026-12-06",
+  "fetchedAt": "2026-12-06T13:30:10.414Z",
+  "zoneCount": 213,
+  "checksum": "dc92ce622ca465133f71d3ae5d842e32f158f9f88fa70932f9ed81adab309376",
   "warnings": [
     "EST-EERZout: covers the whole globe, treated as an out-of-jurisdiction notice"
   ]

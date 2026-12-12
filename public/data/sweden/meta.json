@@ -2,9 +2,9 @@
   "sourceId": "sweden",
   "sourceUrl": "https://daim.lfv.se/echarts/dronechart/data/uas_zones_ED318.json",
   "publishedAt": "2026-12-03",
-  "fetchedAt": "2026-12-11T20:53:29.851Z",
+  "fetchedAt": "2026-12-12T19:40:15.814Z",
   "zoneCount": 298,
-  "checksum": "43e80c2e3db7845a5210e75fe6219e591dfbb8a67f4d77214389c4827b2874fc",
+  "checksum": "aa9970402511cf5acf0725e17535bacceb7732f44d03611654a772f7e9841a22",
   "warnings": [
     "SWE-ESU208: weekly time window is published but not modelled",
     "SWE-ESU209: mixed vertical references (AGL/AMSL)",
@@ -13,6 +13,7 @@
     "SWE-ESU212: weekly time window is published but not modelled",
     "3 airspace areas outside Sweden were skipped",
     "6 airspace areas with a floor above 500 ft were skipped, as LFV's chart does",
-    "237 airspace areas carry limits published above sea level"
+    "237 airspace areas carry limits published above sea level",
+    "1 of 298 zones have already expired and will not be shown"
   ]
 }

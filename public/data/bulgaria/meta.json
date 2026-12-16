@@ -1,11 +1,9 @@
 {
   "sourceId": "bulgaria",
-  "sourceUrl": "https://www.caa.bg/sites/default/files/upload/documents/2026-07/bgr_zones_30072026.zip",
-  "publishedAt": "2026-07-30",
-  "fetchedAt": "2026-09-08T18:46:40.879Z",
-  "zoneCount": 881,
-  "checksum": "7453b64e4136096db1970139ac32e8a6cc72b9e66c3a528054bd59f866e269c2",
-  "warnings": [
-    "2 of 881 zones have already expired and will not be shown"
-  ]
+  "sourceUrl": "https://uas.caa.bg/geoserver/caa-uas/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=caa-uas:VGeoCAAZonesPublic&outputFormat=application/json&srsName=EPSG:3857",
+  "publishedAt": "2026-12-02",
+  "fetchedAt": "2026-12-16T10:16:47.098Z",
+  "zoneCount": 889,
+  "checksum": "332c22c0eb6c00d60deacad278c76aed8ee1a54af2168c2fe64725b83fb66823",
+  "warnings": []
 }

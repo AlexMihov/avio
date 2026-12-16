@@ -40,7 +40,7 @@ export async function request(url: string, init: RequestInit = {}): Promise<Resp
   };
   const response = await fetch(url, { ...init, headers });
   if (response.status !== 403) return response;
-  const respondWith = new URL(url).pathname.endsWith('.json') ? 'text' : 'html';
+  const respondWith = /\.json$|=application\/json/.test(url) ? 'text' : 'html';
   const relayed = await fetch(READER + url, { ...init, headers: { 'x-respond-with': respondWith } });
   if (!relayed.ok) {
     // Without this line the connector only reports the relay's status, and a 422 from a

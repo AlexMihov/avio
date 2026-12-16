@@ -47,8 +47,10 @@ import type { NormalizedZone } from '../../../shared/zone';
         </div>
 
         <div class="compartment">
-          <span class="compartment-label">{{ i18n.t('strip.reasons') }}</span>
-          <p>{{ reasons() }}</p>
+          @if (reasons()) {
+            <span class="compartment-label">{{ i18n.t('strip.reasons') }}</span>
+            <p>{{ reasons() }}</p>
+          }
 
           @if (zone().authority.noticeDays) {
             <span class="compartment-label">{{ i18n.t('strip.notice') }}</span>

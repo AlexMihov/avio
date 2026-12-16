@@ -1,4 +1,4 @@
-import type { NormalizedZone, Restriction, ZoneGeometry } from '../../shared/zone';
+import type { NormalizedZone, Restriction } from '../../shared/zone';
 import messagesEn from './messages.en.json' with { type: 'json' };
 
 const SOURCE_ID = 'bulgaria';
@@ -10,16 +10,12 @@ const RESTRICTIONS: Record<string, Restriction> = {
   CONDITIONAL: 'CONDITIONAL',
 };
 
-const EARTH_R = 6_371_008.8;
+const MERCATOR_R = 6_378_137;
 
-function circleBbox(
-  center: [number, number],
-  radiusM: number,
-): [number, number, number, number] {
-  const [lon, lat] = center;
-  const dLat = (radiusM / EARTH_R) * (180 / Math.PI);
-  const dLon = dLat / Math.max(Math.cos((lat * Math.PI) / 180), 1e-6);
-  return [lon - dLon, lat - dLat, lon + dLon, lat + dLat];
+/** Web Mercator metres to [lon, lat], kept to about a centimetre. */
+function toLonLat([x, y]: [number, number]): [number, number] {
+  const degrees = (radians: number) => Number(((radians * 180) / Math.PI).toFixed(7));
+  return [degrees(x / MERCATOR_R), degrees(2 * Math.atan(Math.exp(y / MERCATOR_R)) - Math.PI / 2)];
 }
 
 function ringsBbox(rings: [number, number][][]): [number, number, number, number] {
@@ -63,59 +59,28 @@ export function normalize(raw: string): { zones: NormalizedZone[]; warnings: str
   }
 
   const zones: NormalizedZone[] = [];
-  for (const f of doc.features) {
-    const id = `BGR-${f.identifier}`;
+  for (const { geometry: g, properties: p } of doc.features) {
+    if (p.is_deleted) continue;
 
-    const restriction = RESTRICTIONS[String(f.restriction ?? '').toUpperCase()];
+    // Zones carried over from the old ED-269 file keep their identifier here. The number at the
+    // end of the name is not reliable: two zones are called "…-0001146".
+    const information: string = p.information?.trim() ?? '';
+    const identifier = information.match(/^Identifier: (\d+)/)?.[1];
+    const id = identifier ? `BGR-${identifier}` : `BGR-CAA${p.zone_id}`;
+
+    const restriction = RESTRICTIONS[String(p.restriction_code ?? '').toUpperCase()];
     if (!restriction) {
-      warnings.push(`${id}: unknown restriction "${f.restriction}"`);
+      warnings.push(`${id}: unknown restriction "${p.restriction_code}"`);
       continue;
     }
-
-    const g = f.geometry?.[0];
-    if (!g?.horizontalProjection) {
-      warnings.push(`${id}: missing geometry`);
+    if (g?.type !== 'Polygon') {
+      warnings.push(`${id}: unsupported geometry type "${g?.type}"`);
       continue;
     }
-    if (f.geometry.length > 1) {
-      warnings.push(`${id}: ${f.geometry.length} geometries present, only the first is used`);
-    }
+    const rings = (g.coordinates as [number, number][][]).map((ring) => ring.map(toLonLat));
 
-    const hp = g.horizontalProjection;
-    let geometry: ZoneGeometry;
-    let bbox: [number, number, number, number];
-    if (hp.type === 'Circle') {
-      const center: [number, number] = [hp.center[0], hp.center[1]];
-      geometry = { kind: 'circle', center, radiusM: hp.radius };
-      bbox = circleBbox(center, hp.radius);
-    } else if (hp.type === 'Polygon') {
-      const rings = hp.coordinates as [number, number][][];
-      geometry = { kind: 'polygon', rings };
-      bbox = ringsBbox(rings);
-    } else {
-      warnings.push(`${id}: unsupported geometry type "${hp.type}"`);
-      continue;
-    }
-
-    if (g.uomDimensions !== 'M') {
-      warnings.push(`${id}: vertical unit "${g.uomDimensions}" is not metres`);
-    }
-    if (g.upperVerticalReference !== g.lowerVerticalReference) {
-      warnings.push(
-        `${id}: mixed vertical references (${g.lowerVerticalReference}/${g.upperVerticalReference})`,
-      );
-    }
-    const reference = g.upperVerticalReference === 'AMSL' ? 'AMSL' : 'AGL';
-
-    const app = f.applicability?.[0] ?? { permanent: 'YES' };
-    const applicability =
-      String(app.permanent).toUpperCase() === 'YES'
-        ? ({ permanent: true } as const)
-        : ({ permanent: false, start: app.startDateTime, end: app.endDateTime } as const);
-
-    const auth = f.zoneAuthority?.[0] ?? {};
     // Trailing whitespace varies between otherwise identical messages upstream.
-    const source: string | null = typeof f.message === 'string' ? f.message.trim() : null;
+    const source: string | null = p.message?.trim() || (identifier ? null : information) || null;
     const translations = translate(source);
     if (source && !translations['en']) {
       warnings.push(`${id}: no english translation for message`);
@@ -124,27 +89,31 @@ export function normalize(raw: string): { zones: NormalizedZone[]; warnings: str
     zones.push({
       id,
       sourceId: SOURCE_ID,
-      name: f.name ?? id,
+      name: p.name?.replace(/-\d{7}$/, '').trim() || id,
       restriction,
-      reasons: (f.reason ?? []).map((r: string) => String(r).toUpperCase()),
+      // The layer does not say why a zone exists.
+      reasons: [],
       altitude: {
-        lower: g.lowerLimit ?? 0,
-        upper: g.upperLimit ?? 0,
+        lower: p.vertical_min_agl ?? 0,
+        upper: p.vertical_max_agl,
         unit: 'm',
-        reference,
+        reference: 'AGL',
       },
-      geometry,
-      bbox,
-      applicability,
+      geometry: { kind: 'polygon', rings },
+      bbox: ringsBbox(rings),
+      applicability:
+        p.is_permanent || !p.immediate_period_end
+          ? { permanent: true }
+          : { permanent: false, start: p.immediate_period_start, end: p.immediate_period_end },
       authority: {
-        name: auth.name || 'unknown',
-        contactName: auth.contactName || undefined,
-        email: auth.email || undefined,
-        phone: auth.phone || undefined,
+        name: p.applicant?.trim() || 'unknown',
+        contactName: p.contact_name || undefined,
+        email: p.contact_email || undefined,
+        phone: p.contact_phone || undefined,
         noticeDays: noticeDaysFrom(source),
       },
       text: { source, translations },
-      conditions: (f.restrictionConditions ?? []).map((c: string) => c.trim()),
+      conditions: p.restriction_conditions ? [p.restriction_conditions.trim()] : [],
     });
   }
 

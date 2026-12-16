@@ -28,6 +28,18 @@ describe('request', () => {
     expect(fetchMock.mock.calls[1][1].headers).toEqual({ 'x-respond-with': 'html' });
   });
 
+  it('asks the reader for text when a WFS query returns json', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('no', { status: 403 }))
+      .mockResolvedValueOnce(new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await request('https://example.test/ows?outputFormat=application/json&srsName=EPSG:3857');
+
+    expect(fetchMock.mock.calls[1][1].headers).toEqual({ 'x-respond-with': 'text' });
+  });
+
   it('does not retry other failures', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('gone', { status: 404 }));
     vi.stubGlobal('fetch', fetchMock);

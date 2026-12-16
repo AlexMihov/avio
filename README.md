@@ -35,7 +35,7 @@
 
 | Country        | Authority                      | Published as                      | Zones |
 | -------------- | ------------------------------ | --------------------------------- | ----: |
-| 🇧🇬 Bulgaria    | ГД ГВА                         | ED-269, zip behind a scraped link |   881 |
+| 🇧🇬 Bulgaria    | ГД ГВА                         | GeoJSON from a WFS                |   889 |
 | 🇨🇾 Cyprus      | Τμήμα Πολιτικής Αεροπορίας     | ED-269, date-stamped file         |   141 |
 | 🇪🇪 Estonia     | Transpordiamet / EANS          | GeoJSON with ED-269 properties    |   245 |
 | 🇮🇪 Ireland     | Irish Aviation Authority       | GeoJSON, ED-269 semantics         |    87 |
@@ -156,7 +156,7 @@ browser, then English.
 ## Data and attribution
 
 Bulgaria: ГД "Гражданска въздухоплавателна администрация" —
-[UAS geographical zones](https://www.caa.bg/bg/category/633/7062). Zone texts are shown in
+[UAS geographical zones](https://uas.caa.bg/). Zone texts are shown in
 the original Bulgarian, which is authoritative; English is an unofficial translation.
 
 Cyprus: Τμήμα Πολιτικής Αεροπορίας (Department of Civil Aviation) —

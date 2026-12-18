@@ -2,8 +2,8 @@
   "sourceId": "bulgaria",
   "sourceUrl": "https://uas.caa.bg/geoserver/caa-uas/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=caa-uas:VGeoCAAZonesPublic&outputFormat=application/json&srsName=EPSG:3857",
   "publishedAt": "2026-12-02",
-  "fetchedAt": "2026-12-17T10:57:57.133Z",
+  "fetchedAt": "2026-12-18T10:32:59.816Z",
   "zoneCount": 889,
-  "checksum": "bf4d9a8d83bad069d58a886768810699dfff037330e6934a3a41b0ff2ad7be5e",
+  "checksum": "4eef403a789bd441439434ae143a218aa9995a7868dcf94547a12ed09cedc310",
   "warnings": []
 }

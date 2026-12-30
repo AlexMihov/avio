@@ -2,9 +2,9 @@
   "sourceId": "sweden",
   "sourceUrl": "https://daim.lfv.se/echarts/dronechart/data/uas_zones_ED318.json",
   "publishedAt": "2026-12-24",
-  "fetchedAt": "2026-12-29T12:33:12.237Z",
+  "fetchedAt": "2026-12-30T11:53:40.223Z",
   "zoneCount": 299,
-  "checksum": "7cc75225a316bebaedf35bb2a28e1373256a004d24c28dba855b9c62c27ffa4f",
+  "checksum": "b6f1f606cd097f444b2ed2ad3477ede3757895a109e34e7e52c777886c35d5fd",
   "warnings": [
     "SWE-ESU208: weekly time window is published but not modelled",
     "SWE-ESU209: mixed vertical references (AGL/AMSL)",

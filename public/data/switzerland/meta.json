@@ -1,10 +1,10 @@
 {
   "sourceId": "switzerland",
   "sourceUrl": "https://data.geo.admin.ch/ch.bazl.einschraenkungen-drohnen/einschraenkungen-drohnen/einschraenkungen-drohnen_4326.json",
-  "publishedAt": "2026-12-30",
-  "fetchedAt": "2026-12-30T11:53:42.810Z",
+  "publishedAt": "2026-12-31",
+  "fetchedAt": "2026-12-31T12:20:25.403Z",
   "zoneCount": 1326,
-  "checksum": "af8f0e830406792aea80c63b7544be378360cf1184a5865edc6f7a9b3234d79d",
+  "checksum": "5d4fe74ac8d00c9d947fd40b6ebacdeada63a96a1f9e64d67abe03890fdbc718",
   "warnings": [
     "CHE-FR157: daily time window is published but not modelled",
     "CHE-KTAG301: daily time window is published but not modelled",
